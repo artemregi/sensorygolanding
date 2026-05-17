@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Семинар АФК — Sensory.go | 23–24 мая, Астана</title>
+  <meta name="description" content="Практико-ориентированный семинар «АФК и коррекция сенсомоторных нарушений у детей». 23–24 мая, Астана. Официальный сертификат. Запись: +7 701 928 10 10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;700;800;900&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    .seminar-page { padding-top: 100px; }
+    .seminar-hero {
+      background: var(--c-primary);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .seminar-hero__bg {
+      position: absolute; inset: 0;
+    }
+    .seminar-hero__bg video {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .seminar-hero__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(13,27,94,0.92) 0%, rgba(26,35,126,0.85) 100%);
+    }
+    .seminar-hero__inner {
+      position: relative; z-index: 1;
+      text-align: center; color: white;
+    }
+    .seminar-hero__badge {
+      display: inline-block;
+      background: var(--c-accent);
+      color: var(--c-primary);
+      font-size: 12px; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .seminar-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 5vw, 56px);
+      font-weight: 900; color: white;
+      margin-bottom: 20px; line-height: 1.15;
+    }
+    .seminar-hero__meta {
+      display: flex; justify-content: center;
+      gap: 28px; flex-wrap: wrap;
+      font-size: 17px; color: rgba(255,255,255,0.85);
+      font-weight: 600; margin-bottom: 16px;
+    }
+    .seminar-hero__sub {
+      font-size: 17px; color: rgba(255,255,255,0.75);
+      max-width: 640px; margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+    .seminar-hero__perks {
+      display: flex; justify-content: center;
+      gap: 24px; flex-wrap: wrap;
+      font-size: 14px; color: rgba(255,255,255,0.8);
+      font-weight: 600; margin-bottom: 40px;
+    }
+
+    /* Program section */
+    .program { padding: var(--section-py) 0; background: var(--c-bg); }
+    .program__days {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 32px; margin-top: 48px;
+    }
+    .program__day {
+      background: var(--c-white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .program__day-title {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 800;
+      color: var(--c-primary); margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 3px solid var(--c-accent);
+    }
+    .program__items { display: flex; flex-direction: column; gap: 16px; }
+    .program__item { display: flex; gap: 16px; }
+    .program__time {
+      font-size: 13px; font-weight: 700;
+      color: var(--c-primary-mid); min-width: 80px;
+      padding-top: 2px;
+    }
+    .program__desc { font-size: 15px; color: var(--c-text); line-height: 1.55; }
+
+    /* What you get */
+    .gets { padding: var(--section-py) 0; background: var(--c-bg-alt); }
+    .gets__grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 48px;
+    }
+    .get-card {
+      background: var(--c-white);
+      border-radius: var(--radius-lg); padding: 32px;
+      box-shadow: var(--shadow-sm); text-align: center;
+    }
+    .get-card__icon { font-size: 40px; margin-bottom: 16px; }
+    .get-card__title {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 800;
+      color: var(--c-primary); margin-bottom: 10px;
+    }
+    .get-card__text { font-size: 14px; color: var(--c-text-muted); line-height: 1.6; }
+
+    /* Seminar final CTA */
+    .seminar-final {
+      background: var(--c-primary); padding: 80px 0;
+      text-align: center; color: white;
+    }
+    .seminar-final h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900; color: white;
+      margin-bottom: 16px;
+    }
+    .seminar-final p {
+      font-size: 17px; color: rgba(255,255,255,0.75);
+      margin-bottom: 12px;
+    }
+    .seminar-final .seminar-final__phone {
+      font-size: 24px; font-weight: 800;
+      color: var(--c-accent); margin-bottom: 32px;
+      display: block;
+    }
+    .seminar-final__actions {
+      display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    }
+
+    @media (max-width: 767px) {
+      .program__days { grid-template-columns: 1fr; }
+      .gets__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="seminar-page">
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="./index.html" class="header__logo">
+        <img src="./media/sensorygo_logo.jpg" alt="Sensory.go" width="44" height="44">
+        <span class="header__logo-text">SENSORY<span>.GO</span></span>
+      </a>
+      <nav class="header__nav">
+        <a href="./index.html#about" class="header__link">О нас</a>
+        <a href="./index.html#services" class="header__link">Услуги</a>
+        <a href="./index.html#locations" class="header__link">Филиалы</a>
+      </nav>
+      <a href="https://api.whatsapp.com/send?phone=77019281010&text=Здравствуйте!%20Хочу%20зарегистрироваться%20на%20семинар%2023-24%20мая%20в%20Астане." class="btn btn--accent header__cta" target="_blank" rel="noopener">Записаться</a>
+      <button class="header__burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="./index.html" class="mobile-nav__link">← На главную</a>
+      <a href="https://api.whatsapp.com/send?phone=77019281010&text=Здравствуйте!%20Хочу%20зарегистрироваться%20на%20семинар." class="btn btn--accent mobile-nav__cta" target="_blank" rel="noopener">Зарегистрироваться</a>
+    </div>
+  </header>
+
+  <!-- SEMINAR HERO -->
+  <section class="seminar-hero">
+    <div class="seminar-hero__bg">
+      <video poster="./media/posters/trainer_01.jpg" src="./media/trainer_01.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="seminar-hero__overlay"></div>
+    </div>
+    <div class="container seminar-hero__inner reveal">
+      <div class="seminar-hero__badge">Ближайшее мероприятие</div>
+      <h1 class="seminar-hero__title">«АФК и коррекция<br>сенсомоторных нарушений у детей»</h1>
+      <div class="seminar-hero__meta">
+        <span>📅 23–24 мая 2025</span>
+        <span>📍 Астана</span>
+        <span>🕐 2 дня</span>
+      </div>
+      <p class="seminar-hero__sub">Практико-ориентированный семинар для специалистов и родителей. Реальные кейсы, разбор инструментов, официальный сертификат участника. Ведут приглашённые специалисты из России.</p>
+      <div class="seminar-hero__perks">
+        <span>✓ 2 дня практики</span>
+        <span>✓ Официальный сертификат</span>
+        <span>✓ Реальные кейсы</span>
+        <span>✓ Специалисты из России</span>
+      </div>
+      <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <a href="https://api.whatsapp.com/send?phone=77019281010&text=Здравствуйте!%20Хочу%20зарегистрироваться%20на%20семинар%2023-24%20мая%20в%20Астане." class="btn btn--accent btn--lg" target="_blank" rel="noopener">Зарегистрироваться</a>
+        <a href="tel:+77019281010" class="btn btn--ghost btn--lg">+7 701 928 10 10</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM -->
+  <section class="program">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Расписание</p>
+        <h2 class="section-title">Программа семинара</h2>
+        <p class="section-subtitle">2 дня полного погружения в практику коррекционной работы</p>
+      </div>
+      <div class="program__days reveal">
+        <div class="program__day">
+          <div class="program__day-title">День 1 — 23 мая</div>
+          <div class="program__items">
+            <div class="program__item">
+              <span class="program__time">09:00</span>
+              <span class="program__desc">Регистрация и приветствие участников</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">10:00</span>
+              <span class="program__desc">Введение в АФК: принципы и подходы. Особенности работы с детьми с РАС и ЗПРР</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">12:00</span>
+              <span class="program__desc">Практическая сессия: двигательные упражнения для детей с нарушениями моторного планирования</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">13:30</span>
+              <span class="program__desc">Обед / нетворкинг</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">14:30</span>
+              <span class="program__desc">Сенсомоторные нарушения: диагностика и коррекция на занятиях</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">16:30</span>
+              <span class="program__desc">Разбор реальных кейсов из практики</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">18:00</span>
+              <span class="program__desc">Завершение первого дня / ответы на вопросы</span>
+            </div>
+          </div>
+        </div>
+        <div class="program__day">
+          <div class="program__day-title">День 2 — 24 мая</div>
+          <div class="program__items">
+            <div class="program__item">
+              <span class="program__time">10:00</span>
+              <span class="program__desc">Повторение ключевых концепций. Вопросы по первому дню</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">11:00</span>
+              <span class="program__desc">Интенсивная практическая работа: разбор инструментов и оборудования АФК</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">13:00</span>
+              <span class="program__desc">Обед / нетворкинг</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">14:00</span>
+              <span class="program__desc">Составление индивидуальных программ для детей с разными диагнозами</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">16:00</span>
+              <span class="program__desc">Работа в малых группах: практические задания на отработку навыков</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">17:30</span>
+              <span class="program__desc">Торжественное вручение сертификатов участников</span>
+            </div>
+            <div class="program__item">
+              <span class="program__time">18:00</span>
+              <span class="program__desc">Завершение семинара</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="gets">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Что вы получите</p>
+        <h2 class="section-title">Результаты участия</h2>
+      </div>
+      <div class="gets__grid">
+        <div class="get-card reveal">
+          <div class="get-card__icon">🎓</div>
+          <h3 class="get-card__title">Официальный сертификат</h3>
+          <p class="get-card__text">Документ, подтверждающий прохождение обучения по программе АФК и сенсомоторной коррекции</p>
+        </div>
+        <div class="get-card reveal">
+          <div class="get-card__icon">🔧</div>
+          <h3 class="get-card__title">Практические инструменты</h3>
+          <p class="get-card__text">Готовые упражнения и методики, которые можно применять с детьми сразу после семинара</p>
+        </div>
+        <div class="get-card reveal">
+          <div class="get-card__icon">👥</div>
+          <h3 class="get-card__title">Сеть специалистов</h3>
+          <p class="get-card__text">Знакомство с коллегами из Казахстана и возможность обмена опытом</p>
+        </div>
+        <div class="get-card reveal">
+          <div class="get-card__icon">📋</div>
+          <h3 class="get-card__title">Разбор кейсов</h3>
+          <p class="get-card__text">Реальные истории из практики с детьми с РАС, ЗПРР и другими нарушениями</p>
+        </div>
+        <div class="get-card reveal">
+          <div class="get-card__icon">🇷🇺</div>
+          <h3 class="get-card__title">Экспертиза из России</h3>
+          <p class="get-card__text">Специалисты с большим опытом работы в ведущих коррекционных центрах</p>
+        </div>
+        <div class="get-card reveal">
+          <div class="get-card__icon">⚡</div>
+          <h3 class="get-card__title">Интенсивный формат</h3>
+          <p class="get-card__text">2 насыщенных дня вместо месяца теории. Только практика и реальные результаты</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="seminar-final">
+    <div class="container reveal">
+      <h2>Хотите участвовать?</h2>
+      <p>Запись ведётся по телефону. Места ограничены.</p>
+      <a href="tel:+77019281010" class="seminar-final__phone">+7 701 928 10 10</a>
+      <div class="seminar-final__actions">
+        <a href="https://api.whatsapp.com/send?phone=77019281010&text=Здравствуйте!%20Хочу%20зарегистрироваться%20на%20семинар%2023-24%20мая%20в%20Астане." class="btn btn--accent btn--lg" target="_blank" rel="noopener">
+          Зарегистрироваться в WhatsApp
+        </a>
+        <a href="./index.html" class="btn btn--ghost btn--lg">← На главную</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER SIMPLE -->
+  <footer class="footer">
+    <div class="container footer__bottom-inner" style="padding: 24px;">
+      <p>© 2026 Sensory.go · <a href="./index.html">На главную</a></p>
+      <p>Вопросы: <a href="tel:+77002011210">+7 700 201 12 10</a></p>
+    </div>
+  </footer>
+
+  <a href="https://api.whatsapp.com/send?phone=77019281010&text=Здравствуйте!%20Хочу%20зарегистрироваться%20на%20семинар." class="float-wa" id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="float-wa__tooltip">WhatsApp</span>
+  </a>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
